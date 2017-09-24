@@ -3,7 +3,6 @@
 
 ***
 DISCLAIMER
-***
 This release note as well as the software described in it is furnished under license
 and may only be used or copied in accordance with the terms of the license. The
 information in this manual is furnished for informational use only, is subject to
@@ -17,7 +16,7 @@ the express written consent of Intel Corporation.
 
 ***
 ADDITIONAL DISCLAIMER
-***
+
 This release is targeted at a UEFI firmware open source release for the MinnowBoard
 Max/Turbot platforms using the Intel(R) Atom(tm) Processor E3800 Series. Please
 refer to "NEW FEATURES AND CHANGES IN RELEASE" section for new features in this
@@ -25,7 +24,7 @@ release. Please refer to "SECURITY RECOMMENDATIONS" section for platform securit
 enhancement.
 ***
 INDEX 
-***
+
 1.  FILES LIST
 2.  HOW TO CREATE A FULL SOURCE TREE
 3.  HOW TO BUILD (WINDOWS ENVIRONMENT)
@@ -50,7 +49,7 @@ INDEX
       
 ***
 ## 2.                           HOW TO CREATE A FULL SOURCE TREE
-***
+
 1) Create a new folder (directory) on the root of your local hard drive (development
    machine) for use as your work space (this example uses "C:\MyWorkspace").
    Some paths are very long and placing the working directory too deep in the directory 
@@ -62,27 +61,27 @@ INDEX
   iii)  Run the command "git checkout vUDK2017"<BR>
    iv)  Enter folder "C:\MyWorkspace"<BR>
 
-3) Checkout MinnowBoard Max Branch from GitHub with the following command.
-    i)  Run "git clone https://github.com/tianocore/edk2-platforms.git -b devel-MinnowBoardMax-UDK2017"
-   ii)  Enter folder edk2-platforms
-  iii)  Run the command "git checkout 1ceafedc180c77abf9be1f812e38f8cedd83a7e8"
-   iv)  Enter folder "C:\MyWorkspace"
+3) Checkout MinnowBoard Max Branch from GitHub with the following command.<BR>
+    i)  Run "git clone https://github.com/tianocore/edk2-platforms.git -b devel-MinnowBoardMax-UDK2017"<BR>
+   ii)  Enter folder edk2-platforms<BR>
+  iii)  Run the command "git checkout 1ceafedc180c77abf9be1f812e38f8cedd83a7e8"<BR>
+   iv)  Enter folder "C:\MyWorkspace"<BR>
    
-4) Checkout BaseTools binaries and copy them to BaseTools binary folder.
-  i)  Run "git clone https://github.com/tianocore/edk2-BaseTools-win32.git"
- ii)  Enter folder edk2-BaseTools-win32
-iii)  Run the command "git checkout 0e088c19ab31fccd1d2f55d9e4fe0314b57c0097"       
+4) Checkout BaseTools binaries and copy them to BaseTools binary folder.<BR>
+  i)  Run "git clone https://github.com/tianocore/edk2-BaseTools-win32.git"<BR>
+ ii)  Enter folder edk2-BaseTools-win32<BR>
+iii)  Run the command "git checkout 0e088c19ab31fccd1d2f55d9e4fe0314b57c0097" <BR>      
 
-5) Download MinnowBoard MAX 0.97 Binary Object Modules from http://firmware.intel.com/projects/minnowboard-max.
-   The "MinnowBoard_MAX-0.97-Binary.Objects.zip" file contains three additional
-   folders required for the full source tree.
+5) Download MinnowBoard MAX 0.97 Binary Object Modules from http://firmware.intel.com/projects/minnowboard-max.<BR>
+   The "MinnowBoard_MAX-0.97-Binary.Objects.zip" file contains three additional<BR>
+   folders required for the full source tree.<BR>
 
 	IA32FamilyCpuPkg
 	Vlv2BinaryPkg
 	Vlv2MiscBinariesPkg
 
-   Create a new directory named "silicon" below WORKSPACE (e.g. "C:\MyWorkspace\silicon").
-   Unzip and copy the three folders to the "silicon" directory (e.g. "C:\MyWorkspace\silicon\").
+   Create a new directory named "silicon" below WORKSPACE (e.g. "C:\MyWorkspace\silicon").<BR>
+   Unzip and copy the three folders to the "silicon" directory (e.g. "C:\MyWorkspace\silicon\").<BR>
 
 ### SUMMARY
 
@@ -103,38 +102,38 @@ Directory structure will be as follows after downloading source:
 
 ***
 ## 3.                           HOW TO BUILD (WINDOWS ENVIRONMENT)
-***
-Windows System Configuration:
-  Microsoft Windows 7 Ultimate 64-bit*
+
+Windows System Configuration:<BR>
+  Microsoft Windows 7 Ultimate 64-bit*<BR>
 
    Note: Below steps could also apply to Microsoft Windows 8.1 or 10, but Intel 
          only verify these steps on Microsoft Windows 7 Ultimate 64-bit*.
 
 1. Setup Build Environment
-   1) Install C compiler (Visual Studio .NET VS2008/VS2010/VS2012/VS2013) in the 
-      build machine.
+   1) Install C compiler (Visual Studio .NET VS2008/VS2010/VS2012/VS2013) in the <BR>
+      build machine.<BR>
       
-   2) Obtain and install Python 2.7.10 from: https://www.python.org/downloads/release/python-2710/
-      Make sure that a file with the extension of ".py" will be opened by Python.exe.
+   2) Obtain and install Python 2.7.10 from: https://www.python.org/downloads/release/python-2710/<BR>
+      Make sure that a file with the extension of ".py" will be opened by Python.exe.<BR>
        
-2. Extract Source Code
+2. Extract Source Code<BR>
    1) Follow the instructions of "HOW TO CREATE A FULL SOURCE TREE" (step 2 above)
       to create a full source tree.
 
-   2) Follow the instructions found in the file "OpenSSL-HOWTO.txt" located in your
+   2) Follow the instructions found in the file "OpenSSL-HOWTO.txt" located in your<BR>
       workspace (e.g. "C:\MyWorkspace\edk2\CryptoPkg\Library\OpensslLib\OpenSSL-HOWTO.txt") 
       to install the Openssl source code.
 
-3. Install the iasl compiler by downloading iasl-win-20160527.zip from the following
-   location: "https://acpica.org/downloads/" and place the unzipped
-   content ("iasl.exe") into the directory "C:\ASL" on your local hard drive
-   (create the folder "C:\ASL" if it does not exist).
+3. Install the iasl compiler by downloading iasl-win-20160527.zip from the following<BR>
+   location: "https://acpica.org/downloads/" and place the unzipped<BR>
+   content ("iasl.exe") into the directory "C:\ASL" on your local hard drive<BR>
+   (create the folder "C:\ASL" if it does not exist).<BR>
    
-4. Get OpenSSL for Windows (version 1.0.0e) from: https://wiki.openssl.org/index.php/Binaries
-   and place the unzipped content into the directory "C:\openssl", add the path of 
-   openssl.exe ("C:\openssl") to system environment variable OPENSLL_PATH.
+4. Get OpenSSL for Windows (version 1.0.0e) from: https://wiki.openssl.org/index.php/Binaries<BR>
+   and place the unzipped content into the directory "C:\openssl", add the path of <BR>
+   openssl.exe ("C:\openssl") to system environment variable OPENSLL_PATH.<BR>
 
-5a. Build Steps (32-bit)
+5. a. Build Steps (32-bit)
    1) To build a 32-bit release version
       Open a command prompt of Microsoft Visual Studio, such as "Developer Command
       Prompt for VS2013";
@@ -151,27 +150,27 @@ Windows System Configuration:
       be located in the following location on your local hard drive: 
       "C:\MyWorkspace\edk2-platforms\Vlv2TbltDevicePkg\Stitch\"
 
-5b. Build Steps (64-bit)
-   1) To build a 64-bit release version
-      Open a command prompt of Microsoft Visual Studio, such as "Developer Command
-      Prompt for VS2013";
-      Type the command: "cd C:\MyWorkspace\edk2-platforms\Vlv2TbltDevicePkg"; 
-      Type the command "Build_IFWI.bat MNW2 Release" to build a release version.
+5. b. Build Steps (64-bit)
+   1) To build a 64-bit release version<BR>
+      Open a command prompt of Microsoft Visual Studio, such as "Developer Command<BR>
+      Prompt for VS2013";<BR>
+      Type the command: "cd C:\MyWorkspace\edk2-platforms\Vlv2TbltDevicePkg"; <BR>
+      Type the command "Build_IFWI.bat MNW2 Release" to build a release version.<BR>
       
-   2) To build a 64-bit debug version
-      Open a command prompt of Microsoft Visual Studio, such as "Developer Command
-      Prompt for VS2013";
-      Type the command: "cd C:\MyWorkspace\edk2-platforms\Vlv2TbltDevicePkg"; 
-      Type command "Build_IFWI.bat MNW2 Debug" to build a debug version.
+   2) To build a 64-bit debug version<BR>
+      Open a command prompt of Microsoft Visual Studio, such as "Developer Command<BR>
+      Prompt for VS2013";<BR>
+      Type the command: "cd C:\MyWorkspace\edk2-platforms\Vlv2TbltDevicePkg"; <BR>
+      Type command "Build_IFWI.bat MNW2 Debug" to build a debug version.<BR>
                
-   3) After the build successfully completes, the 8MB firmware binary image will
-      be located in the following location on your local hard drive:
+   3) After the build successfully completes, the 8MB firmware binary image will<BR>
+      be located in the following location on your local hard drive:<BR>
       "C:\MyWorkspace\edk2-platforms\Vlv2TbltDevicePkg\Stitch\"
             
 ***
 ## 4. HOW TO BUILD USING THE INTEL(R) FIRMWARE SUPPORT PACKAGE (INTEL(R) FSP) 
    (WINDOWS ENVIRONMENT, OPTIONAL)
-***
+
 
     Note: this build is OPTIONAL and uses the Intel(R) FSP platform initialization 
      binary module instead of the binary integrated platform initialization code 
