@@ -115,5 +115,5 @@ You can set more break points in your code with : `(gdb) break SampleApp.c:nn` :
 Your DBG will look similar to this:
 
 
-
+![](tianocore.github.io/images/GDB_QEMU.JPG)
 
