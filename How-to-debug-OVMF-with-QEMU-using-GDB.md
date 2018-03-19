@@ -41,9 +41,9 @@ Then when you `bash$ cat debug.log` you will also get the entry point for your a
 ```
 My Entry point: 0x06AEE496 
 ```
-This is useful to double check your symbols are fixed up to the correct line numbers in your source file. Otherwise, the code you see in DBG may not be the code that is executing.
+This is useful to double check your symbols are fixed up to the correct line numbers in your source file. Otherwise, the code you see in GDB may not be the code that is executing.
 
-### Invoking DBG
+### Invoking GDB
 In the terminal(2) prompt 
 1. Change to the directory where the `hda-contents` is located
 2. Invoke DBG with the source layout window using `bash$ dbg --tui` .
@@ -66,8 +66,8 @@ Local exec file:
 ```
 5. We need to calculate our addresses for .text and .data section. Application is loaded under `0x00006AEE000 ` (loading driver point -  **NOT** **Entrypoint**) and we know text and data offsets. 
 ```
- text = 0x00006AEE000  +  0x00000240
- data = 0x00006AEE000  +  0x00000240 + 0x000028c0 = 0x00006AF0B00 
+ text = 0x00006AEE000  +  0x00000240 = 0x06AEE240
+ data = 0x00006AEE000  +  0x00000240 + 0x000028c0 = 0x06AF0B00 
 ```
 6. Unload the .efi file 
 ```
@@ -77,7 +77,7 @@ No symbol file now.
 ```
 7. Load the symbols with the fixed up address:
 ```
-(gdb) add-symbol-file SampleApp.debug 0x00006AEE240 -s .data 0x00006AF0B00 
+(gdb) add-symbol-file SampleApp.debug 0x06AEE240 -s .data 0x06AF0B00 
 add symbol table from file "SampleApp.debug" at
 
         .text_addr = 0x6aee240
@@ -108,12 +108,12 @@ Shell> fs0:
 Fs0:\> SampleApp.efi
 ```
 
-The DBG will hit your break point in your UEFI application's entry point and you can begin to debug with source code debugging.
+The GDB will hit your break point in your UEFI application's entry point and you can begin to debug with source code debugging.
 
 You can set more break points in your code with : `(gdb) break SampleApp.c:nn` : where _nn_ is the line of code in your .c file
 
-Your DBG will look similar to this:
+Your GDB will look similar to this ( notice the `B+>` by line #40 in the source code is the entry point)
 
 
-![](tianocore.github.io/images/GDB_QEMU.JPG)
+![](https://github.com/tianocore/tianocore.github.io/blob/master/images/GDB_QEMU.JPG)
 
