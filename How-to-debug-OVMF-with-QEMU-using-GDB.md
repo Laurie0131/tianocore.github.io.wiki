@@ -12,7 +12,9 @@ This example will show how to debug a simple application built with OvmfPkg then
 ```
 4. Open a terminal(1) prompt in the `run-ovmf` directory
 5. invoke QEMU with the following command:
-`bash$ qemu-system-i386 -s  -pflash bios.bin -hda fat:rw:hda-contents -net none -debugcon file:debug.log -global isa-debugcon.iobase=0x402 `
+```
+bash$ qemu-system-i386 -s  -pflash bios.bin -hda fat:rw:hda-contents -net none -debugcon file:debug.log -global isa-debugcon.iobase=0x402 
+```
 6. QEMU Will boot to UEFI Shell prompt
 
 
@@ -75,7 +77,7 @@ Local exec file:
 No executable file now.
 No symbol file now.
 ```
-7. Load the symbols with the fixed up address:
+7. Load the symbols with the fixed up address using your applications output .debug file:
 ```
 (gdb) add-symbol-file SampleApp.debug 0x06AEE240 -s .data 0x06AF0B00 
 add symbol table from file "SampleApp.debug" at
