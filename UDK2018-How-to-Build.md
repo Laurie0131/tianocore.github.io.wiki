@@ -20,7 +20,7 @@ The steps below are verified on Microsoft Windows 10 Enterprise*:
         to C:\Openssl. Make sure C:\Openssl is added to system environment 
         variable 'PATH'.
 
-2.  Create the full Source Code directory for the UDK2017 release
+2.  Create the full Source Code directory for the UDK2018 release
     1)  Create a working space directory in the build machine, for example, C:\MyWorkspace
     2)  Download the official UDK2018 release .zip file from the [UDK2018 Release Page](https://github.com/tianocore/edk2/releases/tag/vUDK2018)
         1) Download - UDK2018 edk-vUDK2018 Workspace [Source code (zip file)](https://github.com/tianocore/edk2/archive/vUDK2018.zip) 
@@ -37,7 +37,7 @@ The steps below are verified on Microsoft Windows 10 Enterprise*:
         Extract it to C:\MyWorkspace\CryptoPkg\Library\OpensslLib,
         and rename its directory name to openssl
 
-4.  Compile the BaseTools (Skip if Optional Step 2.iv was done above) See: 
+4.  Compile the BaseTools See: 
      https://github.com/tianocore/tianocore.github.io/wiki/Windows-systems#compile-tools
     1)  Open a Microsoft Visual Studio* command prompt, type `cd C:\MyWorkspace`
         to enter the  workspace directory
@@ -85,33 +85,6 @@ The below steps are verified on Ubuntu 16.04 LTS Desktop*:
         install it.
         You can also download the source package from https://acpica.org/downloads
         and install it following the instruction on the website.
-
-
-***
-
-    1)  Follow instructions for setting up the build environment on tianocore.org.
-        "https://github.com/tianocore/tianocore.github.io/wiki/Using-EDK-II-with-Native-GCC"
-       2) Please notice that here the root is `"~/src/MyWorkspace"` instead
-           of `"~/src/edk2"`
-       3) Make sure BaseTools is built and required software like iASL compiler
-           are installed. Some operations need switch to user "root" to execute.
-         At Ubuntu, you can type `"sudo apt-get install git"` under terminal prompt "Cnt-Alt-T" to
-           install git.
-    2)  Install NASM 2.0.7 or later.
-        At Ubuntu, you can type `"sudo apt-get install nasm"` under terminal prompt to
-        install it.
-        You can also download the source package from http://www.nasm.us/ and
-        install it following the instruction on the website.
-    3)  Install IASL 20150818 or later.
-        At Ubuntu, you can type `"sudo apt-get install iasl"` under terminal prompt to
-        install it.
-        You can also download the source package from https://acpica.org/downloads
-        and install it following the instruction on the website.
-     4) Install the C Compiler- Ubuntu 16.04 LTS  you can use GNU C compiler (v5.4.0) 
-        At Ubuntu, you can type `"sudo apt-get install gcc-5"` under terminal prompt to install it.
-
-***
-
 
 2.  Create the full Source Code directory for the UDK2017 release
     1)  Create a working space directory in the build machine, for example, ~/src/MyWorkspace
