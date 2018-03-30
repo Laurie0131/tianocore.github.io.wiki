@@ -68,12 +68,14 @@ The below steps are verified on Ubuntu 16.04 LTS Desktop*:
 1.  Setup Build Environment
     1)  Follow instructions for setting up the build environment on tianocore.org.
         "https://github.com/tianocore/tianocore.github.io/wiki/Using-EDK-II-with-Native-GCC"
-        a) Please notice that here the root is "~/src/MyWorkspace" instead
-           of "~/src/edk2"
-        b) Make sure BaseTools is built and required software like iASL compiler
+
+        2) Please notice that here the root is `"~/src/MyWorkspace`" instead
+           of `"~/src/edk2"`
+
+        3) Make sure BaseTools is built and required software like iASL compiler
            is installed well.
-        c) Some operations need switch to user "root" to execute.
-        d) At Ubuntu, you can type "sudo apt-get install git" under terminal to
+            a) Some operations need switch to user "root" to execute.
+            b) At Ubuntu, you can type `"sudo apt-get install git"` under terminal "Cnt-Alt-T" to
            install git.
     2)  Install NASM 2.12.01 or later.
         At Ubuntu, you can type "sudo apt-get install nasm" under terminal to
@@ -81,15 +83,15 @@ The below steps are verified on Ubuntu 16.04 LTS Desktop*:
         You can also download the source package from http://www.nasm.us/ and
         install it following the instruction on the website.
     3)  Install IASL 20150818 or later.
-        At Ubuntu, you can type "sudo apt-get install iasl" under terminal to
+        At Ubuntu, you can type `"sudo apt-get install iasl"` under terminal to
         install it.
         You can also download the source package from https://acpica.org/downloads
         and install it following the instruction on the website.
 
-2.  Create the full Source Code directory for the UDK2017 release
+2.  Create the full Source Code directory for the UDK2018 release
     1)  Create a working space directory in the build machine, for example, ~/src/MyWorkspace
     2)  Download the official UDK2018 release .tar file from the [UDK2018 Release Page](https://github.com/tianocore/edk2/releases/tag/vUDK2018)
-        1) Download - UDK2017 edk-vUDK2018 Workspace [Source code (tar.gz file)](https://github.com/tianocore/edk2/archive/vUDK2018.tar.gz) 
+        1) Download - UDK2018 edk-vUDK2018 Workspace [Source code (tar.gz file)](https://github.com/tianocore/edk2/archive/vUDK2018.tar.gz) 
         2) Extract files in [edk2-vUDK2018] to the working space directory ~/src/MyWorkspace.
     3) **OR**  Checkout the vUDK2018 tag from GitHub with the following "git" command 
         1)  Run `"git clone https://github.com/tianocore/edk2.git vUDK2018"`
