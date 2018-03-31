@@ -26,3 +26,8 @@
 * Microsoft Visual Studio 2017 tool chain
 * Hash-based incremental build
 * Build time improvement using multi-threading in GenFds to generate FFS files
+
+**********
+**Note:** This page describes the  package notes and the differences based on previous UEFI Development Kit ([[UDK]]) UDK2017 Release.
+* For a detailed list of Changes and updates,  See wiki page [[UDK2018]] Release 
+**********
